@@ -1,10 +1,10 @@
 import React from 'react';
-import { TESTIMONIALS } from '../data/mockData';
+import { TESTIMONIALS } from '../data/siteConfig';
 import { Star, Quote, Award, MessageSquareQuote } from 'lucide-react';
 
 export const TestimonialSection: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+    <section id="testimoni" className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

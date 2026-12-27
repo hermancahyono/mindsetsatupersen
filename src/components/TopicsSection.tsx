@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FREE_VIDEOS, YOUTUBE_CHANNEL_URL } from '../data/mockData';
+import { FREE_VIDEOS, YOUTUBE_CHANNEL_URL } from '../data/siteConfig';
 import { Video } from '../types';
 import { Play, Eye, Clock, Youtube, ExternalLink, Search, Sparkles, Filter } from 'lucide-react';
 

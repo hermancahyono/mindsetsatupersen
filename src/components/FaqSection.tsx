@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FAQS } from '../data/mockData';
+import { FAQS } from '../data/siteConfig';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
 
 export const FaqSection: React.FC = () => {
@@ -10,7 +10,7 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white border-t border-slate-200">
+    <section id="faq" className="py-16 md:py-24 bg-white border-t border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -23,7 +23,7 @@ export const FaqSection: React.FC = () => {
             Pertanyaan Yang Sering Diajukan
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
-            Masih ada pertanyaan seputar konten YouTube atau keanggotaan Member Satu Persen?
+            Masih ragu soal template gratis, produk digital, atau cara bergabung ke komunitas Telegram?
           </p>
         </div>
 

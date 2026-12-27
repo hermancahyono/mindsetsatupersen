@@ -1,7 +1,14 @@
+export type VideoCategory =
+  | 'Atur Gaji'
+  | 'Tips Menabung'
+  | 'Bebas Hutang'
+  | 'Investasi Pemula'
+  | 'Mindset Finansial';
+
 export interface Video {
   id: string;
   title: string;
-  category: 'Atur Gaji' | 'Tips Menabung' | 'Bebas Hutang' | 'Investasi Pemula' | 'Mindset Finansial';
+  category: VideoCategory;
   duration: string;
   views: string;
   uploadDate: string;
@@ -11,19 +18,26 @@ export interface Video {
   isPopular?: boolean;
 }
 
-export interface PremiumCourse {
+export interface Product {
   id: string;
-  title: string;
-  category: string;
-  duration: string;
-  level: 'Pemula' | 'Menengah' | 'Lanjutan';
   badge: string;
+  name: string;
+  price: string;
+  priceNote?: string;
   description: string;
-  lessonsCount: number;
-  thumbnailUrl: string;
-  isLocked: boolean;
-  instructor: string;
-  rating: number;
+  features: string[];
+  ctaText: string;
+  ctaUrl: string;
+  highlight?: boolean;
+  icon: 'gift' | 'book' | 'map';
+}
+
+export interface RecommendedTools {
+  title: string;
+  description: string;
+  items: string[];
+  ctaText: string;
+  ctaUrl: string;
 }
 
 export interface Testimonial {
@@ -35,17 +49,6 @@ export interface Testimonial {
   metric: string;
 }
 
-export interface MemberPlan {
-  id: string;
-  name: string;
-  price: string;
-  period: string;
-  description: string;
-  perks: string[];
-  isPopular?: boolean;
-  ctaText: string;
-}
-
 export interface ChannelStats {
   totalViews: string;
   subscribers: string;
@@ -54,30 +57,17 @@ export interface ChannelStats {
   satisfactionRate: string;
 }
 
-export interface RegisteredMember {
-  id: string;
-  name: string;
-  email: string;
-  memberTier: 'Bronze' | 'Gold' | 'VIP';
-  joinDate: string;
-  status: 'Aktif' | 'Nonaktif';
+export interface FaqItem {
+  q: string;
+  a: string;
 }
 
-export interface User {
-  isLoggedIn: boolean;
-  isAdmin?: boolean;
-  name: string;
-  email: string;
-  memberTier?: 'Bronze' | 'Gold' | 'VIP';
-  avatar?: string;
+export interface LeadMagnetItem {
+  title: string;
+  description: string;
 }
 
-export interface CalculationResult {
-  monthlyIncome: number;
-  needs: number; // 50%
-  wants: number; // 30%
-  savings: number; // 20%
-  emergencyFundIdeal: number; // 6x needs
-  monthsToGoal: number;
-  projectionYearly: number;
+export interface LeadMagnetStep {
+  title: string;
+  description: string;
 }

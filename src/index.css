@@ -12,6 +12,11 @@
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+
+  /* Smooth anchor offset for sticky navbar */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 /* Glassmorphism and animations */

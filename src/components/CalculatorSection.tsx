@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Calculator, DollarSign, PiggyBank, ShieldCheck, ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
+import { Calculator, PiggyBank, ShieldCheck, Sparkles, Send } from 'lucide-react';
+import { TELEGRAM_CONFIG } from '../data/siteConfig';
 
 export const CalculatorSection: React.FC = () => {
   const [income, setIncome] = useState<number>(5000000);
@@ -19,6 +20,12 @@ export const CalculatorSection: React.FC = () => {
   const emergencyFundTarget = needs * emergencyTargetMonths;
   const monthsToEmergencyGoal = savings > 0 ? Math.ceil(emergencyFundTarget / savings) : 0;
   const yearlySavingsPotential = savings * 12;
+
+  const resultMessage = !income || income <= 0
+    ? 'Masukkan penghasilan bulananmu untuk melihat ringkasan pola keuanganmu.'
+    : monthsToEmergencyGoal <= 12
+      ? `Dengan penghasilan ${formatRupiah(income)} dan sisihkan ${formatRupiah(savings)}/bulan, target dana darurat ${formatRupiah(emergencyFundTarget)} bisa kamu capai dalam sekitar ${monthsToEmergencyGoal} bulan. Kamu berada di jalur cepat — kunci konsistensinya dengan pengingat rutin dari Bot Telegram.`
+      : `Dengan penghasilan ${formatRupiah(income)} dan sisihkan ${formatRupiah(savings)}/bulan, dana darurat ${formatRupiah(emergencyFundTarget)} butuh sekitar ${monthsToEmergencyGoal} bulan (~${Math.max(1, Math.ceil(monthsToEmergencyGoal / 12))} tahun). Mulai dari langkah 1% hari ini, lalu biarkan Bot Telegram membantu menjaga ritmenya.`;
 
   return (
     <section id="kalkulator" className="py-16 md:py-24 bg-white relative overflow-hidden">
@@ -218,18 +225,27 @@ export const CalculatorSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Bottom CTA to Premium Course */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-slate-400 text-center sm:text-left">
-                Ingin template spreadsheet keuangan lengkap siap pakai?
+            {/* Conversion Box: Dynamic Summary + Telegram CTA */}
+            <div className="bg-slate-900/90 rounded-2xl p-5 border border-slate-700 space-y-3">
+              <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#FF2B2B]" />
+                Ringkasan Hasil Kamu
+              </div>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                {resultMessage}
               </p>
               <a
-                href="#premium"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF2B2B] hover:bg-[#D91D1D] text-white rounded-xl text-xs font-bold transition-all shadow-md shrink-0"
+                href={TELEGRAM_CONFIG.deepLinks.calcResult}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#FF2B2B] hover:bg-[#D91D1D] text-white rounded-xl text-sm font-bold transition-all shadow-md"
               >
-                Dapatkan Template di Premium Course
-                <ArrowRight className="w-4 h-4" />
+                <Send className="w-4 h-4" />
+                Simpan Ringkasan &amp; Diskusikan Kondisi Lahan/Modal di Telegram
               </a>
+              <p className="text-[11px] text-slate-400 leading-relaxed text-center">
+                Bot akan membantu mencatat ringkasanmu untuk diskusi kondisi lahan, modal, dan langkah 1% berikutnya. Gratis, tanpa perlu daftar akun.
+              </p>
             </div>
 
           </div>
